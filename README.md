@@ -39,8 +39,19 @@ You need JDK 17 and the Android SDK (platform 36).
 ```sh
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest    # unit tests
-./gradlew assembleRelease      # unsigned; add a signing config before distributing
+./gradlew bundleRelease        # app/build/outputs/bundle/release/app-release.aab
 ```
+
+Release builds are signed when `keystore.properties` exists at the project root (it is not committed):
+
+```properties
+storeFile=/path/to/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Without it, release builds are unsigned. Google Play listing text and graphics are in `play-store/`; the website and privacy policy (GitHub Pages, served from `docs/` on `main`) are in `docs/`.
 
 The app needs Android 8.0 (API 26) or later. Its application ID is `in.krishnapaul.jsonviewer`.
 

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#1A56DB,#123c9c);color:#fff;text-align:center}
+h1{margin:110px 60px 0;font-size:74px;font-weight:800;letter-spacing:-1px}
+p{margin:22px 60px 0;font-size:40px;opacity:.88}
+img{position:absolute;left:50%;top:430px;width:780px;transform:translateX(-50%);border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.35);border:10px solid #0b1f52}
+</style></head><body><div class="bg"><h1 id="h"></h1><p id="p"></p><img id="i"></div>
+<script>const q=new URLSearchParams(location.search);h.textContent=q.get('h');p.textContent=q.get('p');i.src='raw/'+q.get('i')</script></body></html>
