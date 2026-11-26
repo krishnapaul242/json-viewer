@@ -11,8 +11,8 @@
 | Contains ads | No |
 | In-app purchases | No |
 | Contact website | https://krishnapaul.in |
-| Privacy policy | https://krishnapaul242.github.io/json-viewer/privacy.html |
-| Website | https://krishnapaul242.github.io/json-viewer/ |
+| Privacy policy | https://krishnapaul.in/json-viewer/privacy.html |
+| Website | https://krishnapaul.in/json-viewer/ |
 
 ## Short description (max 80)
 
