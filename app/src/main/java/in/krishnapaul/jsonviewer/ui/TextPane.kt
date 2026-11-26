@@ -1,4 +1,4 @@
-package com.jsonviewer.app.ui
+package `in`.krishnapaul.jsonviewer.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,10 +34,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.jsonviewer.app.Doc
-import com.jsonviewer.app.MainViewModel
-import com.jsonviewer.app.ParseError
-import com.jsonviewer.app.json.JsonLexer
+import `in`.krishnapaul.jsonviewer.Doc
+import `in`.krishnapaul.jsonviewer.MainViewModel
+import `in`.krishnapaul.jsonviewer.ParseError
+import `in`.krishnapaul.jsonviewer.json.JsonLexer
 
 private const val MAX_HIGHLIGHTED_EDITOR_CHARS = 60_000
 
@@ -63,7 +63,7 @@ fun TextPane(vm: MainViewModel, listState: LazyListState, modifier: Modifier = M
             modifier = Modifier.weight(1f),
         )
         doc.error?.let { error ->
-            ErrorBar(error) { vm.textScroll = com.jsonviewer.app.ScrollTarget(error.offset) }
+            ErrorBar(error) { vm.textScroll = `in`.krishnapaul.jsonviewer.ScrollTarget(error.offset) }
         }
     }
 }

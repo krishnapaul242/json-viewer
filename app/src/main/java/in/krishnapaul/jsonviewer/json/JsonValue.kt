@@ -1,4 +1,4 @@
-package com.jsonviewer.app.json
+package `in`.krishnapaul.jsonviewer.json
 
 /**
  * An immutable JSON document tree.

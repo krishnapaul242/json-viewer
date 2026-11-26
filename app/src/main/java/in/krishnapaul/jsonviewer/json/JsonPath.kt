@@ -1,4 +1,4 @@
-package com.jsonviewer.app.json
+package `in`.krishnapaul.jsonviewer.json
 
 /**
  * Address of a node: the child index to follow at each level, starting at the

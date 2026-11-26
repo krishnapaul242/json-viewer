@@ -1,4 +1,4 @@
-package com.jsonviewer.app
+package `in`.krishnapaul.jsonviewer
 
 import android.content.ClipData
 import android.content.Intent
@@ -9,8 +9,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
-import com.jsonviewer.app.ui.AppTheme
-import com.jsonviewer.app.ui.JsonViewerApp
+import `in`.krishnapaul.jsonviewer.ui.AppTheme
+import `in`.krishnapaul.jsonviewer.ui.JsonViewerApp
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()

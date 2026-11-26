@@ -1,4 +1,4 @@
-package com.jsonviewer.app.ui
+package `in`.krishnapaul.jsonviewer.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-import com.jsonviewer.app.json.JsonLexer
+import `in`.krishnapaul.jsonviewer.json.JsonLexer
 
 class SyntaxColors(
     val key: Color,

@@ -1,4 +1,4 @@
-package com.jsonviewer.app.ui
+package `in`.krishnapaul.jsonviewer.ui
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -71,9 +71,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.jsonviewer.app.MainViewModel
-import com.jsonviewer.app.ViewTab
-import com.jsonviewer.app.json.Json
+import `in`.krishnapaul.jsonviewer.MainViewModel
+import `in`.krishnapaul.jsonviewer.ViewTab
+import `in`.krishnapaul.jsonviewer.json.Json
 import kotlinx.coroutines.launch
 
 private const val MAX_MINIFY_COPY_CHARS = 4_000_000

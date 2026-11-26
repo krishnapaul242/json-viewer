@@ -1,4 +1,4 @@
-package com.jsonviewer.app.ui
+package `in`.krishnapaul.jsonviewer.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -39,11 +39,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.jsonviewer.app.MainViewModel
-import com.jsonviewer.app.json.ArrayPolicy
-import com.jsonviewer.app.json.ChangeKind
-import com.jsonviewer.app.json.ConflictPolicy
-import com.jsonviewer.app.json.MergeReport
+import `in`.krishnapaul.jsonviewer.MainViewModel
+import `in`.krishnapaul.jsonviewer.json.ArrayPolicy
+import `in`.krishnapaul.jsonviewer.json.ChangeKind
+import `in`.krishnapaul.jsonviewer.json.ConflictPolicy
+import `in`.krishnapaul.jsonviewer.json.MergeReport
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

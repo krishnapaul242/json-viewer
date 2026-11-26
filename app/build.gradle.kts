@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.jsonviewer.app"
+    namespace = "in.krishnapaul.jsonviewer"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.jsonviewer.app"
+        applicationId = "in.krishnapaul.jsonviewer"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

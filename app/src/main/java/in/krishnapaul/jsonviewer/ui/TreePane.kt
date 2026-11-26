@@ -1,4 +1,4 @@
-package com.jsonviewer.app.ui
+package `in`.krishnapaul.jsonviewer.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -53,28 +53,28 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.jsonviewer.app.MainViewModel
-import com.jsonviewer.app.ScrollTarget
-import com.jsonviewer.app.TreeRow
-import com.jsonviewer.app.ViewTab
-import com.jsonviewer.app.json.JArray
-import com.jsonviewer.app.json.JBool
-import com.jsonviewer.app.json.JNull
-import com.jsonviewer.app.json.JNumber
-import com.jsonviewer.app.json.JObject
-import com.jsonviewer.app.json.JString
-import com.jsonviewer.app.json.Json
-import com.jsonviewer.app.json.JsonParseException
-import com.jsonviewer.app.json.JsonValue
-import com.jsonviewer.app.json.NodePath
-import com.jsonviewer.app.json.appendChild
-import com.jsonviewer.app.json.at
-import com.jsonviewer.app.json.duplicateAt
-import com.jsonviewer.app.json.isContainer
-import com.jsonviewer.app.json.pathString
-import com.jsonviewer.app.json.removeAt
-import com.jsonviewer.app.json.renameKeyAt
-import com.jsonviewer.app.json.replaceAt
+import `in`.krishnapaul.jsonviewer.MainViewModel
+import `in`.krishnapaul.jsonviewer.ScrollTarget
+import `in`.krishnapaul.jsonviewer.TreeRow
+import `in`.krishnapaul.jsonviewer.ViewTab
+import `in`.krishnapaul.jsonviewer.json.JArray
+import `in`.krishnapaul.jsonviewer.json.JBool
+import `in`.krishnapaul.jsonviewer.json.JNull
+import `in`.krishnapaul.jsonviewer.json.JNumber
+import `in`.krishnapaul.jsonviewer.json.JObject
+import `in`.krishnapaul.jsonviewer.json.JString
+import `in`.krishnapaul.jsonviewer.json.Json
+import `in`.krishnapaul.jsonviewer.json.JsonParseException
+import `in`.krishnapaul.jsonviewer.json.JsonValue
+import `in`.krishnapaul.jsonviewer.json.NodePath
+import `in`.krishnapaul.jsonviewer.json.appendChild
+import `in`.krishnapaul.jsonviewer.json.at
+import `in`.krishnapaul.jsonviewer.json.duplicateAt
+import `in`.krishnapaul.jsonviewer.json.isContainer
+import `in`.krishnapaul.jsonviewer.json.pathString
+import `in`.krishnapaul.jsonviewer.json.removeAt
+import `in`.krishnapaul.jsonviewer.json.renameKeyAt
+import `in`.krishnapaul.jsonviewer.json.replaceAt
 
 private const val MAX_PREVIEW_CHARS = 300
 private const val MAX_INDENT_LEVELS = 20

@@ -1,4 +1,4 @@
-package com.jsonviewer.app.json
+package `in`.krishnapaul.jsonviewer.json
 
 /** What to do when both documents have a different value at the same place. */
 enum class ConflictPolicy { INCOMING_WINS, CURRENT_WINS }

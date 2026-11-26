@@ -1,4 +1,4 @@
-package com.jsonviewer.app.json
+package `in`.krishnapaul.jsonviewer.json
 
 /** A growable int array, to avoid boxing when indexing large documents. */
 class IntList(capacity: Int = 16) {
