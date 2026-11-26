@@ -65,6 +65,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -112,6 +113,7 @@ fun JsonViewerApp(vm: MainViewModel, onShare: (Uri) -> Unit) {
         if (vm.dirty) pendingDiscard = action else action()
     }
 
+    var showAbout by remember { mutableStateOf(false) }
     val textList = rememberLazyListState()
     val treeList = rememberLazyListState()
     val editing = vm.editorValue != null
@@ -154,7 +156,7 @@ fun JsonViewerApp(vm: MainViewModel, onShare: (Uri) -> Unit) {
                 else -> TopAppBar(
                     title = {
                         Text(
-                            if (!vm.hasDoc) "JSON Viewer" else if (vm.dirty) "${vm.fileName} •" else vm.fileName,
+                            if (!vm.hasDoc) "Free JSON Viewer" else if (vm.dirty) "${vm.fileName} •" else vm.fileName,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -217,6 +219,8 @@ fun JsonViewerApp(vm: MainViewModel, onShare: (Uri) -> Unit) {
                                 item("New") { actions.new() }
                                 item("Paste as new document") { actions.paste() }
                                 item("Close") { guarded { vm.closeDocument() } }
+                                HorizontalDivider()
+                                item("About") { showAbout = true }
                             }
                         }
                     },
@@ -239,6 +243,7 @@ fun JsonViewerApp(vm: MainViewModel, onShare: (Uri) -> Unit) {
                         onPaste = { actions.paste() },
                         onNew = { actions.new() },
                         onMerge = { actions.merge() },
+                        onAbout = { showAbout = true },
                     )
                 }
             } else {
@@ -260,6 +265,7 @@ fun JsonViewerApp(vm: MainViewModel, onShare: (Uri) -> Unit) {
         }
     }
 
+    if (showAbout) AboutDialog(onDismiss = { showAbout = false })
     pendingDiscard?.let { action ->
         DiscardDialog(
             name = vm.fileName,
@@ -369,6 +375,7 @@ private fun StartScreen(
     onPaste: () -> Unit,
     onNew: () -> Unit,
     onMerge: () -> Unit,
+    onAbout: () -> Unit,
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -388,6 +395,7 @@ private fun StartScreen(
             OutlinedButton(onClick = onPaste, modifier = Modifier.fillMaxWidth()) { Text("Paste from clipboard") }
             OutlinedButton(onClick = onMerge, modifier = Modifier.fillMaxWidth()) { Text("Merge files") }
             OutlinedButton(onClick = onNew, modifier = Modifier.fillMaxWidth()) { Text("New document") }
+            TextButton(onClick = onAbout, modifier = Modifier.fillMaxWidth()) { Text("About") }
         }
         if (vm.recents.isNotEmpty()) {
             Spacer(Modifier.height(32.dp))
@@ -422,4 +430,63 @@ private fun StartScreen(
             }
         }
     }
+}
+
+private const val DEVELOPER_SITE = "https://krishnapaul.in"
+private const val DEVELOPER_GITHUB = "https://github.com/krishnapaul242"
+private const val SOURCE_CODE = "https://github.com/krishnapaul242/json-viewer"
+
+@Composable
+private fun AboutDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val version = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        } catch (e: Exception) {
+            null
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Free JSON Viewer") },
+        text = {
+            Column {
+                if (version != null) {
+                    Text("Version $version", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                }
+                Text("Developed by Krishna Paul, a software developer from India.")
+                Spacer(Modifier.height(8.dp))
+                Text("Free and open source under the MIT license. No ads, and it works offline.")
+                Spacer(Modifier.height(8.dp))
+                @Composable
+                fun link(label: String, url: String) {
+                    TextButton(
+                        onClick = {
+                            try {
+                                uriHandler.openUri(url)
+                            } catch (e: Exception) {
+                                // No browser is installed.
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.fillMaxWidth()) {
+                            Text(label, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                url.removePrefix("https://"),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+                link("Developer website", DEVELOPER_SITE)
+                link("Developer on GitHub", DEVELOPER_GITHUB)
+                link("Source code", SOURCE_CODE)
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+    )
 }

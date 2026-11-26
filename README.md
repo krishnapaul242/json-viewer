@@ -1,6 +1,6 @@
-# JSON Viewer
+# Free JSON Viewer
 
-An Android app to view, copy, find, edit and merge JSON files. Written in Kotlin with Jetpack Compose.
+A free, open source Android app to view, copy, find, edit and merge JSON files. Written in Kotlin with Jetpack Compose.
 
 ## Features
 
@@ -52,6 +52,10 @@ The app needs Android 8.0 (API 26) or later. Its application ID is `in.krishnapa
 | `app/src/main/java/in/krishnapaul/jsonviewer/MainViewModel.kt` | Document state, undo, find, merge sessions, file access and session restore. |
 | `app/src/main/java/in/krishnapaul/jsonviewer/ui/` | Compose screens: text view and editor, tree view, merge screen. |
 | `app/src/test/` | Unit tests for the parser, merge, paths, search and text index. |
+
+## Author
+
+Krishna Paul: [krishnapaul.in](https://krishnapaul.in), [@krishnapaul242](https://github.com/krishnapaul242)
 
 ## License
 
